@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Domicilios App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #f5f7fa;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff5722, #ff9800);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .container {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .card-body h3 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .price {
+      color: #ff5722;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background: #ff5722;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #e64a19;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      color: #777;
+      font-size: 14px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  🍔 App de Domicilios
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+    <div class="card-body">
+      <h3>Hamburguesa</h3>
+      <div class="price">$15.000</div>
+      <button onclick="pedir('Hamburguesa')">Pedir</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1548365328-8b849e43c2f4">
+    <div class="card-body">
+      <h3>Pizza</h3>
+      <div class="price">$20.000</div>
+      <button onclick="pedir('Pizza')">Pedir</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd">
+    <div class="card-body">
+      <h3>Perro Caliente</h3>
+      <div class="price">$10.000</div>
+      <button onclick="pedir('Perro')">Pedir</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Proyecto Sistemas Distribuidos - Docker Compose 🚀
+</footer>
+
+<script>
+  function pedir(producto) {
+    fetch("http://localhost:5000/pedido")
+      .then(res => res.text())
+      .then(data => {
+        alert(producto + " pedido exitosamente\n" + data);
+      })
+      .catch(error => {
+        alert("Error al conectar con el servidor");
+      });
+  }
+</script>
+
+</body>
+</html>
